@@ -7,7 +7,7 @@
    NEVER paste the "service_role" key here. It must stay secret on the server.
    ===================================================================== */
 window.BP_CONFIG = {
-  SUPABASE_URL: "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE",
-  SUPABASE_ANON_KEY: "PASTE_YOUR_SUPABASE_ANON_KEY_HERE",
+  SUPABASE_URL: "https://cjhpppxairjivwlgdbtu.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_rDv5mNX77kJ4y4N-Ga9jvQ_ygu1kO-3",
   APP_NAME: "Budget Pro"
 };
