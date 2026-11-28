@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · Budget Pro</title>
+  <script>try{var t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Temporary Step-2 page to prove login works. Replaced by the full dashboard in Step 3. */
+    .temp { max-width: 640px; margin: 0 auto; padding-block: 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px; }
+    .temp-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .kv { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 10px 16px; font-size: .92rem; }
+    .kv dt { color: var(--muted); }
+    .kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+    .trial { display: flex; align-items: baseline; gap: 10px; }
+    .trial .num { font-size: 2.4rem; font-weight: 700; color: var(--brand); }
+    @media (max-width: 480px) { .kv { grid-template-columns: 1fr; gap: 2px; } .kv dd { margin-bottom: 10px; } }
+  </style>
+</head>
+<body>
+  <div class="page-loader" id="loader"><span class="spinner"></span></div>
+
+  <div class="temp" id="app" hidden>
+    <div class="temp-top">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M15 15h2"/></svg></span>
+        Budget Pro
+      </a>
+      <div style="display:flex;gap:8px">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg>
+        </button>
+        <button class="btn btn-ghost" type="button" data-logout>Log out</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1 style="font-size:1.5rem">Hi, <span id="name"></span></h1>
+      <p style="color:var(--muted);margin-top:6px">Login is working and these details come live from your Supabase database. The full dashboard arrives in Step 3.</p>
+    </div>
+
+    <div class="card trial" id="trialCard" hidden>
+      <span class="num" id="trialDays"></span><span>days left in your free trial</span>
+    </div>
+
+    <div class="card">
+      <dl class="kv">
+        <dt>User ID</dt><dd class="num" id="uid"></dd>
+        <dt>Email</dt><dd id="email"></dd>
+        <dt>Role</dt><dd id="role"></dd>
+        <dt>Account status</dt><dd id="status"></dd>
+        <dt>Plan</dt><dd id="plan"></dd>
+        <dt>Subscription status</dt><dd id="subStatus"></dd>
+        <dt>Trial ends</dt><dd id="trialEnd"></dd>
+      </dl>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      try {
+        const { user, access } = await BP.requireAuth();
+        const { data: profile } = await sb.from("profiles").select("full_name").eq("id", user.id).single();
+        BP.$("#name").textContent = (profile && profile.full_name) || user.email;
+        BP.$("#uid").textContent = user.id;
+        BP.$("#email").textContent = user.email;
+        BP.$("#role").textContent = access.role;
+        BP.$("#status").textContent = access.account_status;
+        BP.$("#plan").textContent = access.subscription_plan;
+        BP.$("#subStatus").textContent = access.subscription_status + (access.has_access ? "" : " (no access)");
+        BP.$("#trialEnd").textContent = access.trial_end ? new Date(access.trial_end).toLocaleString() : "—";
+        if (access.subscription_status === "trialing") {
+          BP.$("#trialDays").textContent = access.trial_days_left;
+          BP.$("#trialCard").hidden = false;
+        }
+        BP.$("#loader").hidden = true;
+        BP.$("#app").hidden = false;
+      } catch (err) {
+        if (err.message === "not-configured") BP.$("#loader").hidden = true;
+        else if (!["redirect", "suspended"].includes(err.message)) {
+          BP.$("#loader").innerHTML = '<p>' + BP.escape(BP.friendlyError(err)) + '</p>';
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
