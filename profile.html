@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Profile & Settings · Budget Pro</title>
+  <script>try{var t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-loader" id="loader"><span class="spinner"></span></div>
+
+  <div id="app" data-page="profile" data-title="Profile & Settings" hidden>
+    <div class="grid-2-even">
+      <section class="panel" aria-labelledby="pH">
+        <div class="panel-head"><h2 id="pH">Your profile</h2></div>
+        <form class="form" id="profileForm" novalidate>
+          <div class="form-alert" role="alert" hidden></div>
+          <div style="display:flex;align-items:center;gap:14px"><span class="avatar" id="bigAvatar" style="width:56px;height:56px;font-size:1.1rem"></span>
+            <div><b id="pName"></b><p class="muted small" id="pEmail"></p></div></div>
+          <div class="field"><label class="label" for="fullName">Full name</label><input class="input" id="fullName" maxlength="100" required></div>
+          <div class="field"><label class="label" for="emailRO">Email</label><input class="input" id="emailRO" disabled></div>
+          <button class="btn btn-primary" type="submit" id="saveProfile">Save profile</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="sH">
+        <div class="panel-head"><h2 id="sH">Preferences</h2></div>
+        <form class="form" id="settingsForm" novalidate>
+          <div class="form-alert" role="alert" hidden></div>
+          <div class="field-row">
+            <div class="field"><label class="label" for="currency">Currency</label><select class="input" id="currency"></select></div>
+            <div class="field"><label class="label" for="theme">Theme</label><select class="input" id="theme"><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+          </div>
+          <div class="field"><label class="label" for="alertPct">Budget alert at <span id="alertPctVal" class="num"></span></label>
+            <input id="alertPct" type="range" min="50" max="100" step="5" style="accent-color:var(--brand)">
+            <p class="hint">You'll get a notification when spending in a budget reaches this level, and again at 100%.</p></div>
+          <label class="check"><input type="checkbox" id="emailNotif"> <span>Email me important account notices</span></label>
+          <button class="btn btn-primary" type="submit" id="saveSettings">Save preferences</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="pwH">
+        <div class="panel-head"><h2 id="pwH">Change password</h2></div>
+        <form class="form" id="passwordForm" novalidate>
+          <div class="form-alert" role="alert" hidden></div>
+          <div class="field"><label class="label" for="newPw">New password</label><input class="input" id="newPw" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+          <div class="field"><label class="label" for="newPw2">Confirm new password</label><input class="input" id="newPw2" type="password" autocomplete="new-password"></div>
+          <button class="btn btn-primary" type="submit" id="savePw">Update password</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="aH">
+        <div class="panel-head"><h2 id="aH">Account</h2></div>
+        <dl class="kv-grid" id="accountInfo"></dl>
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-ghost" href="plans.html">Manage plan</a>
+          <button class="btn btn-ghost" type="button" id="supportBtn">Contact support</button>
+          <button class="btn btn-ghost" type="button" data-logout>Log out</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="nH" style="grid-column:1/-1">
+        <div class="panel-head"><h2 id="nH">Notifications</h2><button class="btn btn-ghost" type="button" id="markRead" style="padding:7px 12px">Mark all as read</button></div>
+        <div id="notifList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+  <script src="layout.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>
