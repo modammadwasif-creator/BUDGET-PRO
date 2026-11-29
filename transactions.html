@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Transactions · Budget Pro</title>
+  <script>try{var t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-loader" id="loader"><span class="spinner"></span></div>
+
+  <div id="app" data-page="transactions" data-title="Transactions" hidden>
+    <div data-topbar-actions>
+      <button class="btn btn-ghost" type="button" id="addIncomeBtn">+ Income</button>
+      <button class="btn btn-primary" type="button" id="addExpenseBtn">+ Expense</button>
+    </div>
+
+    <section class="stats" id="txStats"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div class="tabs" role="tablist" aria-label="Transaction type">
+          <button type="button" role="tab" aria-selected="true" data-tab="expenses">Expenses</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="income">Income</button>
+        </div>
+        <button class="btn btn-ghost" type="button" id="exportBtn" style="padding:8px 14px">Export CSV</button>
+      </div>
+      <div class="toolbar" style="margin-bottom:14px">
+        <input class="input search" id="search" type="search" placeholder="Search description or source…" aria-label="Search">
+        <select class="input" id="fMonth" aria-label="Month"></select>
+        <select class="input" id="fCategory" aria-label="Category"><option value="">All categories</option></select>
+        <input class="input num" id="fMin" type="number" min="0" placeholder="Min amount" aria-label="Minimum amount">
+        <input class="input num" id="fMax" type="number" min="0" placeholder="Max amount" aria-label="Maximum amount">
+        <select class="input" id="fSort" aria-label="Sort"><option value="date_desc">Newest first</option><option value="date_asc">Oldest first</option><option value="amt_desc">Highest amount</option><option value="amt_asc">Lowest amount</option></select>
+      </div>
+      <div class="table-wrap"><table class="table">
+        <thead id="txHead"></thead>
+        <tbody id="txBody"></tbody>
+      </table></div>
+      <div class="pager"><span id="pageInfo"></span><span style="display:flex;gap:8px">
+        <button class="btn btn-ghost" type="button" id="prevPage" style="padding:7px 12px">Previous</button>
+        <button class="btn btn-ghost" type="button" id="nextPage" style="padding:7px 12px">Next</button></span></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+  <script src="layout.js"></script>
+  <script src="forms.js"></script>
+  <script src="transactions.js"></script>
+</body>
+</html>
