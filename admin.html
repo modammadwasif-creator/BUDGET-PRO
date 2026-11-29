@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Admin Panel · Budget Pro</title>
+  <script>try{var t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-loader" id="loader"><span class="spinner"></span></div>
+
+  <div id="app" data-page="admin" data-title="Admin Panel" hidden>
+    <div data-topbar-actions><span class="pill brand" id="adminRole"></span></div>
+
+    <div class="tabs" role="tablist" aria-label="Admin sections" style="align-self:flex-start">
+      <button type="button" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="users">Users</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="payments">Payments</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="tickets">Support</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="logs">Activity log</button>
+    </div>
+
+    <div data-panel="overview">
+      <section class="stats" id="adminStats"></section>
+      <div class="grid-2-even" style="margin-top:20px">
+        <section class="panel"><div class="panel-head"><h2>New signups</h2><span class="muted small">Last 6 months</span></div><div class="chart-box small"><canvas id="signupChart"></canvas></div></section>
+        <section class="panel"><div class="panel-head"><h2>Revenue (USD)</h2><span class="muted small">Last 6 months</span></div><div class="chart-box small"><canvas id="revenueChart"></canvas></div></section>
+      </div>
+    </div>
+
+    <section class="panel" data-panel="users" hidden>
+      <div class="toolbar" style="margin-bottom:14px">
+        <input class="input search" id="userSearch" type="search" placeholder="Search name, email or user ID…" aria-label="Search users">
+        <select class="input" id="userFilter" aria-label="Filter users">
+          <option value="all">All users</option><option value="trial">On free trial</option><option value="basic">Basic</option>
+          <option value="pro">Pro</option><option value="luxury">Luxury</option><option value="expired">Expired</option>
+          <option value="suspended">Suspended</option><option value="admins">Admins</option>
+        </select>
+      </div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>User</th><th>Plan</th><th>Status</th><th>Joined</th><th>Last active</th><th class="right">Expenses</th><th></th></tr></thead>
+        <tbody id="userBody"></tbody>
+      </table></div>
+      <div class="pager"><span id="userPageInfo"></span><span style="display:flex;gap:8px">
+        <button class="btn btn-ghost" type="button" id="userPrev" style="padding:7px 12px">Previous</button>
+        <button class="btn btn-ghost" type="button" id="userNext" style="padding:7px 12px">Next</button></span></div>
+    </section>
+
+    <section class="panel" data-panel="payments" hidden>
+      <div class="panel-head"><h2>All payments</h2></div>
+      <div id="paymentList"></div>
+    </section>
+
+    <section class="panel" data-panel="tickets" hidden>
+      <div class="panel-head"><h2>Support tickets</h2></div>
+      <div id="ticketList"></div>
+    </section>
+
+    <section class="panel" data-panel="logs" hidden>
+      <div class="panel-head"><h2>Admin activity log</h2></div>
+      <div id="logList"></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+  <script src="layout.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
