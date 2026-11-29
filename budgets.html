@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Budgets · Budget Pro</title>
+  <script>try{var t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-loader" id="loader"><span class="spinner"></span></div>
+
+  <div id="app" data-page="budgets" data-title="Budgets" hidden>
+    <div data-topbar-actions>
+      <div class="month-picker" aria-label="Choose month">
+        <button type="button" id="prevMonth" aria-label="Previous month">‹</button>
+        <span id="monthLabel"></span>
+        <button type="button" id="nextMonth" aria-label="Next month">›</button>
+      </div>
+      <button class="btn btn-primary" type="button" id="newBudgetBtn">+ New budget</button>
+    </div>
+
+    <p class="muted small" id="limitNote"></p>
+    <div class="budget-list" id="budgetList"></div>
+
+    <section class="panel" aria-labelledby="cmpH">
+      <div class="panel-head"><div><h2 id="cmpH">Compare months</h2><p>Your budgets and spending side by side</p></div>
+        <select class="input" id="cmpRange" style="width:auto"><option value="3">Last 3 months</option><option value="6" selected>Last 6 months</option><option value="12">Last 12 months</option></select>
+      </div>
+      <div class="chart-box small"><canvas id="compareChart" aria-label="Bar chart comparing monthly budgets"></canvas></div>
+      <div class="table-wrap" style="margin-top:16px"><table class="table">
+        <thead><tr><th>Month</th><th class="right">Budget</th><th class="right">Spent</th><th class="right">Remaining</th><th class="right">Used</th></tr></thead>
+        <tbody id="compareBody"></tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+  <script src="layout.js"></script>
+  <script src="budgets.js"></script>
+</body>
+</html>
